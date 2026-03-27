@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTM AI Hackathon — Build Day</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface-raised: #1a1a26;
+    --border: #2a2a3a;
+    --text: #e8e8f0;
+    --text-muted: #8888a0;
+    --accent: #00e599;
+    --accent-dim: #00e59920;
+    --accent-glow: #00e59940;
+    --purple: #a78bfa;
+    --purple-dim: #a78bfa18;
+    --orange: #f59e0b;
+    --orange-dim: #f59e0b18;
+    --pink: #f472b6;
+    --red: #ef4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Subtle animated background */
+  .bg-grid {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(42, 42, 58, 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42, 42, 58, 0.15) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-glow-1 {
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0, 229, 153, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatGlow1 20s ease-in-out infinite;
+  }
+
+  .bg-glow-2 {
+    position: fixed;
+    bottom: -300px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatGlow2 25s ease-in-out infinite;
+  }
+
+  @keyframes floatGlow1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(80px, 60px); }
+  }
+
+  @keyframes floatGlow2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-60px, -80px); }
+  }
+
+  .noise {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 60px 0 50px;
+    position: relative;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-illustration {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 32px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-illustration img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-glow);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header h1 span {
+    background: linear-gradient(135deg, var(--accent), #00b377);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .terminal-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .terminal-tag .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--accent);
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* Section illustrations */
+  .section-illustration {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 24px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .section-illustration img {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: 0.85;
+  }
+
+  .section-illustration.float-right {
+    float: right;
+    max-width: 260px;
+    margin: 0 0 20px 24px;
+  }
+
+  .section-illustration.float-left {
+    float: left;
+    max-width: 260px;
+    margin: 0 24px 20px 0;
+  }
+
+  /* Sections */
+  .section {
+    margin-top: 56px;
+    clear: both;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .phase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .phase:hover {
+    border-color: var(--accent-glow);
+  }
+
+  .phase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .phase-title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .phase-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .phase-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .task-list {
+    list-style: none;
+  }
+
+  .task-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .task-list li::before {
+    content: '\25B8';
+    color: var(--accent);
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .owner-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .owner-innovation { background: var(--accent-dim); color: var(--accent); }
+  .owner-tech { background: var(--purple-dim); color: var(--purple); }
+  .owner-hr { background: var(--orange-dim); color: var(--orange); }
+  .owner-ceo { background: #ef444418; color: var(--red); }
+
+  /* Comms section */
+  .comm-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .comm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .comm-header:hover {
+    background: #1e1e2e;
+  }
+
+  .comm-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .comm-channel {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .comm-timing {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .comm-body {
+    padding: 24px;
+    display: none;
+  }
+
+  .comm-body.open {
+    display: block;
+  }
+
+  .comm-body pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .toggle-arrow {
+    color: var(--text-muted);
+    transition: transform 0.2s;
+    font-size: 14px;
+  }
+
+  .toggle-arrow.open {
+    transform: rotate(90deg);
+  }
+
+  /* Day-of schedule */
+  .schedule-grid {
+    display: grid;
+    gap: 2px;
+    background: var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .schedule-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    background: var(--surface);
+  }
+
+  .schedule-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    padding: 14px 16px;
+    background: var(--surface-raised);
+    display: flex;
+    align-items: center;
+  }
+
+  .schedule-event {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+
+  .schedule-event strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .schedule-event .detail {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* Format section */
+  .format-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .format-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .format-card:hover {
+    border-color: var(--accent-glow);
+    transform: translateY(-2px);
+  }
+
+  .format-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .format-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .icon {
+    font-size: 20px;
+  }
+
+  /* Prereqs */
+  .prereq-list {
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .prereq-list li {
+    padding: 14px 24px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .prereq-list li:last-child {
+    border-bottom: none;
+  }
+
+  .check {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: transparent;
+  }
+
+  /* Scoring */
+  .scoring-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .scoring-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+
+  .scoring-row:last-child {
+    border-bottom: none;
+  }
+
+  .scoring-weight {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 14px 16px;
+    text-align: center;
+    background: var(--surface-raised);
+  }
+
+  .scoring-label {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 16px;
+  }
+
+  .scoring-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 14px 16px;
+  }
+
+  .prize-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .prize-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .prize-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .prize-card .medal {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .prize-card .amount {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .prize-card .label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .prize-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 16px;
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 64px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Fade-in animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 16px 60px; }
+    .phase { padding: 20px; }
+    .phase-header { flex-direction: column; }
+    .schedule-row { grid-template-columns: 80px 1fr; }
+    .format-grid { grid-template-columns: 1fr; }
+    .scoring-row { grid-template-columns: 50px 1fr; }
+    .scoring-desc { display: none; }
+    .prize-grid { grid-template-columns: 1fr 1fr; }
+    .section-illustration.float-right,
+    .section-illustration.float-left {
+      float: none;
+      max-width: 100%;
+      margin: 0 0 20px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Subtle background layers -->
+<div class="bg-grid"></div>
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+<div class="noise"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header fade-in">
+    <div class="badge">Green Tomato Media &times; 2026</div>
+    <h1>GTM <span>AI Build Day</span></h1>
+    <div class="subtitle">One day. Claude Code. Small teams. Real tools.</div>
+    <div class="terminal-tag">
+      <span>$ claude "solve my problem"</span>
+      <span class="cursor"></span>
+    </div>
+  </div>
+
+  <!-- Hero illustration -->
+  <div class="hero-illustration fade-in">
+    <img src="images/hero-illustration.png" alt="Teams collaborating around AI-powered terminals" loading="lazy">
+  </div>
+
+  <!-- FORMAT -->
+  <div class="section fade-in">
+    <div class="section-label">Format</div>
+    <h2>How it works</h2>
+    <div class="format-grid">
+      <div class="format-card">
+        <h3><span class="icon">&#x1F465;</span> Teams of 2&ndash;3</h3>
+        <p>Mixed technical + non-technical. Everyone contributes. Non-tech members own the problem &amp; the pitch.</p>
+      </div>
+      <div class="format-card">
+        <h3><span class="icon">&#x1F6E0;&#xFE0F;</span> One tool: Claude Code</h3>
+        <p>Terminal + Claude. No infra, no frameworks, no setup. Just describe what you want to build and iterate.</p>
+      </div>
+      <div class="format-card">
+        <h3><span class="icon">&#x1F3AF;</span> Real GTM problems</h3>
+        <p>Build something you'd actually use Monday morning. Content tools, ops scripts, dashboards, automations.</p>
+      </div>
+      <div class="format-card">
+        <h3><span class="icon">&#x1F9E0;</span> No coding needed</h3>
+        <p>Claude Code writes the code. You bring the problem, the idea, and the feedback. If you can describe it, you can build it.</p>
+      </div>
+      <div class="format-card">
+        <h3><span class="icon">&#x1F3C6;</span> 5-min demos</h3>
+        <p>Every team gets 5 minutes to show what they built and why it matters. Judged on usefulness, not complexity.</p>
+      </div>
+      <div class="format-card">
+        <h3><span class="icon">&#x1F680;</span> Ship to production</h3>
+        <p>Top 3 projects get dedicated dev time to go live within 30 days. This isn't a toy exercise &mdash; the best tools ship.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUDGING & PRIZES -->
+  <div class="section fade-in">
+    <div class="section-label">Judging</div>
+    <h2>How projects are scored</h2>
+    <div class="section-illustration float-right">
+      <img src="images/ai-brain-pattern.png" alt="AI neural network pattern" loading="lazy">
+    </div>
+    <div class="scoring-grid">
+      <div class="scoring-row">
+        <div class="scoring-weight">30%</div>
+        <div class="scoring-label">Business impact</div>
+        <div class="scoring-desc">How much time or money does this save if deployed?</div>
+      </div>
+      <div class="scoring-row">
+        <div class="scoring-weight">25%</div>
+        <div class="scoring-label">Usefulness</div>
+        <div class="scoring-desc">Would the team actually use this Monday morning?</div>
+      </div>
+      <div class="scoring-row">
+        <div class="scoring-weight">20%</div>
+        <div class="scoring-label">Creativity</div>
+        <div class="scoring-desc">Is this a clever or unexpected approach to the problem?</div>
+      </div>
+      <div class="scoring-row">
+        <div class="scoring-weight">15%</div>
+        <div class="scoring-label">Team collaboration</div>
+        <div class="scoring-desc">Did non-tech members shape the problem and solution?</div>
+      </div>
+      <div class="scoring-row">
+        <div class="scoring-weight">10%</div>
+        <div class="scoring-label">Working demo</div>
+        <div class="scoring-desc">Does it actually run and do what it claims?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section fade-in">
+    <div class="section-label">Prizes</div>
+    <h2>Incentives</h2>
+    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 4px;">Cash prizes per team &middot; funded via training/formation budget</p>
+    <div class="section-illustration" style="max-width: 320px;">
+      <img src="images/prizes-trophy.png" alt="Trophies and prizes" loading="lazy">
+    </div>
+    <div class="prize-grid">
+      <div class="prize-card" style="border-color: var(--accent-glow); background: linear-gradient(180deg, var(--accent-dim) 0%, var(--surface) 100%);">
+        <div class="medal">&#x1F48E;</div>
+        <div class="amount">2,500&euro;</div>
+        <div class="label">Grand Prize</div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px; line-height: 1.4;">High business impact (revenue) + used every day</p>
+      </div>
+      <div class="prize-card">
+        <div class="medal">&#x1F947;</div>
+        <div class="amount">1,000&euro;</div>
+        <div class="label">1st place</div>
+      </div>
+      <div class="prize-card">
+        <div class="medal">&#x1F948;</div>
+        <div class="amount">500&euro;</div>
+        <div class="label">2nd place</div>
+      </div>
+      <div class="prize-card">
+        <div class="medal">&#x1F949;</div>
+        <div class="amount">250&euro;</div>
+        <div class="label">3rd place</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section fade-in">
+    <div class="section-label">Timeline</div>
+    <h2>4-week plan</h2>
+    <div class="timeline">
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">1 &mdash; Announce, Sign Up &amp; Setup</div>
+          <div class="phase-date">Week 1 &middot; T&minus;4 weeks</div>
+        </div>
+        <div class="phase-desc">Launch hard. Announcement, team formation, and tooling setup all in one week.</div>
+        <ul class="task-list">
+          <li>Draft announcement message (see comms below)</li>
+          <li>Post announcement in #general Monday &mdash; CEO-level signal</li>
+          <li>Create #ai-hackathon Slack channel, add to company calendar</li>
+          <li>Pin FAQ doc in channel + post example project ideas for inspiration</li>
+          <li>Open team sign-up form (team name, members, problem idea) &mdash; deadline end of week</li>
+          <li>Identify &ldquo;tech anchors&rdquo; &mdash; devs willing to pair with non-tech teams</li>
+          <li>Encourage sign-ups from admin/media/app &mdash; not just tech</li>
+          <li>Write &amp; post setup guide: Node.js, Claude Code install, GitHub account, basic git</li>
+          <li>Create shared GitHub org/repo structure for hackathon projects</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">2 &mdash; Onboarding Session</div>
+          <div class="phase-date">Week 2 &middot; T&minus;3 weeks</div>
+        </div>
+        <div class="phase-desc">The make-or-break moment. 90-min live session. Record it. Everyone must have tools installed before attending.</div>
+        <ul class="task-list">
+          <li>Ensure all participants have Claude Team account access</li>
+          <li>Run live session: Claude Code basics (15 min) &rarr; GitHub clone/commit/push (20 min) &rarr; live build demo (30 min) &rarr; Q&amp;A + troubleshooting (25 min)</li>
+          <li>Record session and pin in #ai-hackathon</li>
+          <li>Share a &ldquo;warm-up challenge&rdquo; &mdash; a small solo task to try before the event</li>
+          <li>Available in channel for setup troubleshooting rest of the week</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">3 &mdash; Prep &amp; Hype</div>
+          <div class="phase-date">Week 3 &middot; T&minus;1 week</div>
+        </div>
+        <div class="phase-desc">Final logistics. Teams refine their idea. Build anticipation.</div>
+        <ul class="task-list">
+          <li>Post final team list and project ideas in channel</li>
+          <li>Send day-before reminder comms with schedule (see below)</li>
+          <li>Confirm prizes (PTO day, dev time for winners, swag)</li>
+          <li>Set up shared Zoom/Meet for kickoff, check-ins, and demos</li>
+          <li>Final setup check &mdash; ping any team that hasn&rsquo;t confirmed tools working</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">4 &mdash; &#x1F7E2; Build Day</div>
+          <div class="phase-date">Week 4 &middot; The Day</div>
+        </div>
+        <div class="phase-desc">One afternoon-to-evening session. Build, demo, celebrate.</div>
+        <ul class="task-list">
+          <li>MC the day &mdash; opening kickoff, mid-session check-in, demo session</li>
+          <li>Roving tech support &mdash; jump between teams to unblock issues</li>
+          <li>Join for demos + announce winners</li>
+          <li>Coordinate internal comms recap after the event</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY-OF SCHEDULE -->
+  <div class="section fade-in">
+    <div class="section-label">Build Day</div>
+    <h2>Day-of schedule</h2>
+    <div class="section-illustration float-left">
+      <img src="images/build-launch.png" alt="Rocket launching from laptop" loading="lazy">
+    </div>
+    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">Anchored on Chiang Mai afternoon for maximum timezone overlap.</p>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px;">&#x1F1F9;&#x1F1ED; ICT 14:00&ndash;22:00</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px;">&#x1F1EA;&#x1F1FA; CEST 08:00&ndash;16:00</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px;">&#x1F1EC;&#x1F1E7; BST 07:00&ndash;15:00</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px;">&#x1F1F5;&#x1F1ED; PHT 15:00&ndash;23:00</div>
+    </div>
+    <div class="schedule-grid" style="clear: both;">
+      <div class="schedule-row">
+        <div class="schedule-time">14:00</div>
+        <div class="schedule-event"><strong>Kickoff call</strong><span class="detail">Rules, schedule, tips. CEO: why this matters. 20 min.</span></div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-time">14:30</div>
+        <div class="schedule-event"><strong>Build starts</strong><span class="detail">Teams go heads-down. Tech + Innovation leads available in #ai-hackathon-help.</span></div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-time">17:00</div>
+        <div class="schedule-event"><strong>Mid-session check-in</strong><span class="detail">Optional 10-min standup. Each team: what are you building, what&rsquo;s blocking you?</span></div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-time">17:15</div>
+        <div class="schedule-event"><strong>Build continues</strong><span class="detail">Final push. Commit code to GitHub. Start prepping your demo.</span></div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-time">20:30</div>
+        <div class="schedule-event"><strong>Code freeze</strong><span class="detail">Push final commits. Record a backup video of your demo in case of tech issues.</span></div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-time">21:00</div>
+        <div class="schedule-event"><strong>Demo session</strong><span class="detail">5 min per team: show it working, explain the problem, take questions.</span></div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-time">21:45</div>
+        <div class="schedule-event"><strong>Voting &amp; winners</strong><span class="detail">Peer vote + judge panel. Prizes announced.</span></div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-time">22:00</div>
+        <div class="schedule-event"><strong>Wrap-up</strong><span class="detail">Celebrate. Top projects get production commitment within 30 days.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTICIPANT PREREQS -->
+  <div class="section fade-in">
+    <div class="section-label">Prerequisites</div>
+    <h2>Every participant needs</h2>
+    <ul class="prereq-list">
+      <li><span class="check">&#9744;</span> GitHub account (free) &mdash; for committing and sharing code</li>
+      <li><span class="check">&#9744;</span> Node.js installed (LTS version)</li>
+      <li><span class="check">&#9744;</span> Claude Code installed (<code style="color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:13px;">npm install -g @anthropic-ai/claude-code</code>)</li>
+      <li><span class="check">&#9744;</span> Basic terminal comfort (cd, ls, mkdir) &mdash; covered in onboarding</li>
+      <li><span class="check">&#9744;</span> Claude Team account access (provided by your org admin)</li>
+      <li><span class="check">&#9744;</span> Watched the onboarding recording (if you missed the live session)</li>
+    </ul>
+  </div>
+
+  <!-- COMMUNICATIONS -->
+  <div class="section fade-in">
+    <div class="section-label">Communications</div>
+    <h2>Ready-to-send messages</h2>
+    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Click each to expand. Copy and adapt.</p>
+
+    <div class="comm-block">
+      <div class="comm-header" onclick="toggle(this)">
+        <h3>
+          <span class="toggle-arrow">&#x25B8;</span>
+          Announcement &mdash; CEO kick-off
+          <span class="comm-channel">#general</span>
+        </h3>
+        <span class="comm-timing">Week 1</span>
+      </div>
+      <div class="comm-body">
+        <pre>&#x1F7E2; Announcing GTM's First AI Build Day
+
+Team,
+
+We're running an internal AI hackathon and everyone is invited &mdash; technical or not.
+
+&#x1F4C5; Date: [DATE]
+&#x23F0; Full day (14:00&ndash;22:00 ICT / 08:00&ndash;16:00 CEST)
+&#x1F6E0;&#xFE0F; Tool: Claude Code
+&#x1F465; Teams of 2&ndash;3 people
+
+The idea is simple: form a small team, pick a real problem from your daily work, and use Claude Code to build a tool that solves it. In one day.
+
+You don't need to be a developer. You need to be curious and willing to try. We'll run an onboarding session beforehand to get everyone comfortable with the tools.
+
+Why are we doing this? Because AI isn't just for the tech team. Every department has repetitive tasks, manual processes, and ideas that never get built. This is your chance to build them.
+
+&#x1F3C6; The top projects will get dedicated dev time to go to production.
+
+More details coming soon in #ai-hackathon. Start thinking about what annoys you most in your workflow &mdash; that's your project idea.
+
+&mdash; CEO</pre>
+      </div>
+    </div>
+
+    <div class="comm-block">
+      <div class="comm-header" onclick="toggle(this)">
+        <h3>
+          <span class="toggle-arrow">&#x25B8;</span>
+          Team sign-up prompt
+          <span class="comm-channel">#ai-hackathon</span>
+        </h3>
+        <span class="comm-timing">Week 2</span>
+      </div>
+      <div class="comm-body">
+        <pre>&#x1F44B; Team sign-ups are open!
+
+Form your team (2&ndash;3 people) and fill out this form: [LINK]
+
+What we need:
+&bull; Team name (have fun with it)
+&bull; Members (name + department)
+&bull; Problem idea &mdash; one sentence on what you want to build
+
+Tips:
+&rarr; Mix it up. Best teams have someone who knows the problem + someone who can drive Claude Code.
+&rarr; Don't overthink the idea. "I waste 2 hours a week doing X manually" = perfect project.
+&rarr; Solo? Post here and we'll match you.
+
+Need inspiration? Here are some example ideas:
+&bull; A script that checks all our YouTube thumbnails against best practices
+&bull; A tool that generates weekly SEO status reports from a CSV export
+&bull; A Slack-ready summary bot for long meeting transcripts
+&bull; A bulk content quality scorer for our affiliate pages
+&bull; An internal FAQ chatbot trained on our company docs
+
+Deadline to sign up: [DATE]</pre>
+      </div>
+    </div>
+
+    <div class="comm-block">
+      <div class="comm-header" onclick="toggle(this)">
+        <h3>
+          <span class="toggle-arrow">&#x25B8;</span>
+          Onboarding session invite
+          <span class="comm-channel">#ai-hackathon</span>
+        </h3>
+        <span class="comm-timing">Week 2</span>
+      </div>
+      <div class="comm-body">
+        <pre>&#x1F393; AI Build Day &mdash; Onboarding Session
+
+This is the session that'll make your hackathon 10x better. Don't skip it.
+
+&#x1F4C5; [DATE] at [TIME] ICT
+&#x1F4CD; [ZOOM/MEET LINK]
+&#x23F0; 90 minutes
+
+What we'll cover:
+1. Claude Code from zero &mdash; what it is, how to talk to it (15 min)
+2. GitHub essentials &mdash; clone, commit, push. That's all you need. (20 min)
+3. Live build &mdash; I'll build a working tool from scratch while you watch (30 min)
+4. Q&amp;A + fix your setup (25 min)
+
+&#x26A0;&#xFE0F; Before the session, please:
+&#x2705; Create a GitHub account (github.com)
+&#x2705; Install Node.js (nodejs.org &mdash; LTS version)
+&#x2705; Install Claude Code: npm install -g @anthropic-ai/claude-code
+&#x2705; Open your terminal and type `claude` &mdash; if you see a prompt, you're good
+
+Can't make it live? We'll record it and pin the video here.
+
+This is genuinely the most important 90 minutes for non-technical folks. You'll go from "I've never used a terminal" to "I can build things." I've seen it happen.</pre>
+      </div>
+    </div>
+
+    <div class="comm-block">
+      <div class="comm-header" onclick="toggle(this)">
+        <h3>
+          <span class="toggle-arrow">&#x25B8;</span>
+          Day-before reminder
+          <span class="comm-channel">#ai-hackathon + #general</span>
+        </h3>
+        <span class="comm-timing">Week 3</span>
+      </div>
+      <div class="comm-body">
+        <pre>&#x1F7E2; AI Build Day is TOMORROW
+
+Quick checklist:
+&#9744; Claude Code installed and working
+&#9744; GitHub account ready
+&#9744; Claude Team account logged in
+&#9744; You know your team and your project idea
+
+Schedule (all times ICT / CEST):
+14:00 / 08:00 &mdash; Kickoff call
+14:30 / 08:30 &mdash; Build starts
+17:00 / 11:00 &mdash; Mid-session check-in (optional)
+20:30 / 14:30 &mdash; Code freeze
+21:00 / 15:00 &mdash; Demos (5 min per team)
+21:45 / 15:45 &mdash; Voting &amp; prizes &#x1F3C6;
+
+Pro tips for tomorrow:
+&rarr; Start with "claude, help me build [simple description of your tool]"
+&rarr; Don't try to build everything. Build one thing that works.
+&rarr; Commit to GitHub often. Don't lose your work.
+&rarr; Ask for help early in #ai-hackathon-help
+
+See you at 14:00 ICT. Let's build something cool. &#x1F680;</pre>
+      </div>
+    </div>
+
+    <div class="comm-block">
+      <div class="comm-header" onclick="toggle(this)">
+        <h3>
+          <span class="toggle-arrow">&#x25B8;</span>
+          Post-event recap
+          <span class="comm-channel">#general</span>
+        </h3>
+        <span class="comm-timing">Day after</span>
+      </div>
+      <div class="comm-body">
+        <pre>&#x1F3C6; AI Build Day Recap
+
+What a day. Here's what [X] teams across [X] departments built in one day:
+
+&#x1F947; [Team Name] &mdash; [Project description]
+&#x1F948; [Team Name] &mdash; [Project description]
+&#x1F949; [Team Name] &mdash; [Project description]
+
+Other standout projects:
+&bull; [Team] built [tool] &mdash; [one-line description]
+&bull; [Team] built [tool] &mdash; [one-line description]
+
+The numbers:
+&bull; [X] teams participated
+&bull; [X] working tools built
+&bull; [X] departments represented
+&bull; [X] people used Claude Code for the first time
+
+What happens next:
+&rarr; Top 3 projects get dedicated dev time to ship to production in 30 days
+&rarr; All project repos are in [GitHub org link] &mdash; explore, fork, improve
+&rarr; Demo recordings: [link]
+
+Huge thanks to everyone who participated, and especially to those who stepped outside their comfort zone. This is how we build an AI-native company &mdash; one useful tool at a time.
+
+&mdash; The AI Build Day team</pre>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    GTM AI Build Day &mdash; Internal Planning Document<br>
+    Prepared by Digital Innovation &middot; Green Tomato Media &middot; 2026
+  </div>
+
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.toggle-arrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+// Intersection Observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
