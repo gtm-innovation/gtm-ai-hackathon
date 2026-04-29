@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GTM AI Hackathon — Build Day</title>
+<title>GTM AI Build Day</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -110,22 +110,27 @@
     z-index: 0;
   }
 
-  .hero-illustration {
-    width: 100%;
-    max-width: 700px;
-    margin: 0 auto 32px;
-    border-radius: 16px;
+  /* Hero full-bleed background */
+  .hero-bg {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 100%;
     overflow: hidden;
-    position: relative;
-    z-index: 1;
+    z-index: 0;
+    pointer-events: none;
   }
 
-  .hero-illustration img {
+  .hero-bg img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
     display: block;
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    opacity: 0.18;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 60%, transparent 100%);
   }
 
   .badge {
@@ -196,32 +201,36 @@
     50% { opacity: 0; }
   }
 
-  /* Section illustrations */
-  .section-illustration {
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto 24px;
-    border-radius: 12px;
+  /* Section background illustration */
+  .section-bg {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 0;
   }
 
-  .section-illustration img {
+  .section-bg img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
-    opacity: 0.85;
+    opacity: 0.08;
   }
 
-  .section-illustration.float-right {
-    float: right;
-    max-width: 260px;
-    margin: 0 0 20px 24px;
+  .section.has-bg {
+    position: relative;
+    border-radius: 12px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
   }
 
-  .section-illustration.float-left {
-    float: left;
-    max-width: 260px;
-    margin: 0 24px 20px 0;
+  .section.has-bg > *:not(.section-bg) {
+    position: relative;
+    z-index: 1;
   }
 
   /* Sections */
@@ -410,15 +419,18 @@
   .schedule-grid {
     display: grid;
     gap: 2px;
-    background: var(--border);
+    background: rgba(42, 42, 58, 0.3);
+    border: 1px solid rgba(42, 42, 58, 0.5);
     border-radius: 12px;
     overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .schedule-row {
     display: grid;
     grid-template-columns: 100px 1fr;
-    background: var(--surface);
+    background: rgba(18, 18, 26, 0.5);
   }
 
   .schedule-time {
@@ -426,7 +438,7 @@
     font-size: 13px;
     color: var(--accent);
     padding: 14px 16px;
-    background: var(--surface-raised);
+    background: rgba(26, 26, 38, 0.5);
     display: flex;
     align-items: center;
   }
@@ -520,17 +532,20 @@
 
   /* Scoring */
   .scoring-grid {
-    background: var(--surface);
+    background: rgba(18, 18, 26, 0.6);
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .scoring-row {
     display: grid;
     grid-template-columns: 60px 1fr 1fr;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid rgba(42, 42, 58, 0.5);
     align-items: center;
+    background: transparent;
   }
 
   .scoring-row:last-child {
@@ -544,7 +559,7 @@
     color: var(--accent);
     padding: 14px 16px;
     text-align: center;
-    background: var(--surface-raised);
+    background: rgba(26, 26, 38, 0.5);
   }
 
   .scoring-label {
@@ -567,12 +582,14 @@
   }
 
   .prize-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: rgba(18, 18, 26, 0.55);
+    border: 1px solid rgba(42, 42, 58, 0.6);
     border-radius: 12px;
     padding: 20px;
     text-align: center;
     transition: transform 0.2s;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .prize-card:hover {
@@ -636,12 +653,7 @@
     .scoring-row { grid-template-columns: 50px 1fr; }
     .scoring-desc { display: none; }
     .prize-grid { grid-template-columns: 1fr 1fr; }
-    .section-illustration.float-right,
-    .section-illustration.float-left {
-      float: none;
-      max-width: 100%;
-      margin: 0 0 20px 0;
-    }
+    .section-banner { height: 120px; }
   }
 </style>
 </head>
@@ -657,6 +669,9 @@
 
   <!-- HEADER -->
   <div class="header fade-in">
+    <div class="hero-bg">
+      <img src="images/hero-v2.webp" alt="" aria-hidden="true">
+    </div>
     <div class="badge">Green Tomato Media &times; 2026</div>
     <h1>GTM <span>AI Build Day</span></h1>
     <div class="subtitle">One day. Claude Code. Small teams. Real tools.</div>
@@ -664,11 +679,6 @@
       <span>$ claude "solve my problem"</span>
       <span class="cursor"></span>
     </div>
-  </div>
-
-  <!-- Hero illustration -->
-  <div class="hero-illustration fade-in">
-    <img src="images/hero-illustration.png" alt="Teams collaborating around AI-powered terminals" loading="lazy">
   </div>
 
   <!-- FORMAT -->
@@ -698,26 +708,24 @@
       </div>
       <div class="format-card">
         <h3><span class="icon">&#x1F680;</span> Ship to production</h3>
-        <p>Top 3 projects get dedicated dev time to go live within 30 days. This isn't a toy exercise &mdash; the best tools ship.</p>
+        <p>Every project can ship. Infra is provided for all teams &mdash; if you build it, you can deploy it.</p>
       </div>
     </div>
   </div>
 
   <!-- JUDGING & PRIZES -->
-  <div class="section fade-in">
+  <div class="section has-bg fade-in">
+    <div class="section-bg"><img src="images/brain-v2.webp" alt="" aria-hidden="true"></div>
     <div class="section-label">Judging</div>
     <h2>How projects are scored</h2>
-    <div class="section-illustration float-right">
-      <img src="images/ai-brain-pattern.png" alt="AI neural network pattern" loading="lazy">
-    </div>
     <div class="scoring-grid">
       <div class="scoring-row">
-        <div class="scoring-weight">30%</div>
+        <div class="scoring-weight">35%</div>
         <div class="scoring-label">Business impact</div>
         <div class="scoring-desc">How much time or money does this save if deployed?</div>
       </div>
       <div class="scoring-row">
-        <div class="scoring-weight">25%</div>
+        <div class="scoring-weight">30%</div>
         <div class="scoring-label">Usefulness</div>
         <div class="scoring-desc">Would the team actually use this Monday morning?</div>
       </div>
@@ -727,27 +735,20 @@
         <div class="scoring-desc">Is this a clever or unexpected approach to the problem?</div>
       </div>
       <div class="scoring-row">
-        <div class="scoring-weight">15%</div>
+        <div class="scoring-weight">25%</div>
         <div class="scoring-label">Team collaboration</div>
         <div class="scoring-desc">Did non-tech members shape the problem and solution?</div>
-      </div>
-      <div class="scoring-row">
-        <div class="scoring-weight">10%</div>
-        <div class="scoring-label">Working demo</div>
-        <div class="scoring-desc">Does it actually run and do what it claims?</div>
       </div>
     </div>
   </div>
 
-  <div class="section fade-in">
+  <div class="section has-bg fade-in">
+    <div class="section-bg"><img src="images/prizes-v2.webp" alt="" aria-hidden="true"></div>
     <div class="section-label">Prizes</div>
     <h2>Incentives</h2>
-    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 4px;">Cash prizes per team &middot; funded via training/formation budget</p>
-    <div class="section-illustration" style="max-width: 320px;">
-      <img src="images/prizes-trophy.png" alt="Trophies and prizes" loading="lazy">
-    </div>
+    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Cash prizes per team &middot; funded via training/formation budget</p>
     <div class="prize-grid">
-      <div class="prize-card" style="border-color: var(--accent-glow); background: linear-gradient(180deg, var(--accent-dim) 0%, var(--surface) 100%);">
+      <div class="prize-card" style="border-color: var(--accent-glow); background: linear-gradient(180deg, var(--accent-dim) 0%, rgba(18,18,26,0.55) 100%);">
         <div class="medal">&#x1F48E;</div>
         <div class="amount">2,500&euro;</div>
         <div class="label">Grand Prize</div>
@@ -774,69 +775,106 @@
   <!-- TIMELINE -->
   <div class="section fade-in">
     <div class="section-label">Timeline</div>
-    <h2>4-week plan</h2>
+    <h2>8-week plan &middot; Build Day Friday June 12</h2>
+    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">Weekly content drops and internal showcases. Onboarding session in week 6 unlocks everything.</p>
     <div class="timeline">
 
       <div class="phase">
         <div class="phase-header">
-          <div class="phase-title">1 &mdash; Announce, Sign Up &amp; Setup</div>
-          <div class="phase-date">Week 1 &middot; T&minus;4 weeks</div>
+          <div class="phase-title">1 &mdash; Get Started with Claude</div>
+          <div class="phase-date">Apr 20&ndash;24 &middot; T&minus;8</div>
         </div>
-        <div class="phase-desc">Launch hard. Announcement, team formation, and tooling setup all in one week.</div>
+        <div class="phase-desc">Foundational content drop. No live session &mdash; people consume on their own time.</div>
         <ul class="task-list">
-          <li>Draft announcement message (see comms below)</li>
-          <li>Post announcement in #general Monday &mdash; CEO-level signal</li>
-          <li>Create #ai-hackathon Slack channel, add to company calendar</li>
-          <li>Pin FAQ doc in channel + post example project ideas for inspiration</li>
-          <li>Open team sign-up form (team name, members, problem idea) &mdash; deadline end of week</li>
-          <li>Identify &ldquo;tech anchors&rdquo; &mdash; devs willing to pair with non-tech teams</li>
-          <li>Encourage sign-ups from admin/media/app &mdash; not just tech</li>
-          <li>Write &amp; post setup guide: Node.js, Claude Code install, GitHub account, basic git</li>
-          <li>Create shared GitHub org/repo structure for hackathon projects</li>
+          <li>&ldquo;Get Started with Claude&rdquo; materials &amp; videos released</li>
+          <li>Content drop: connectors &amp; projects &mdash; how to wire Claude into your tools and organize your work</li>
         </ul>
       </div>
 
       <div class="phase">
         <div class="phase-header">
-          <div class="phase-title">2 &mdash; Onboarding Session</div>
-          <div class="phase-date">Week 2 &middot; T&minus;3 weeks</div>
+          <div class="phase-title">2 &mdash; Claude Environments &amp; GTM Plugins</div>
+          <div class="phase-date">Apr 27&ndash;May 1 &middot; T&minus;7</div>
         </div>
-        <div class="phase-desc">The make-or-break moment. 90-min live session. Record it. Everyone must have tools installed before attending.</div>
+        <div class="phase-desc">Presentation on the GTM Claude environment &mdash; what&rsquo;s available, what plugins we&rsquo;ve built, how to use them.</div>
         <ul class="task-list">
-          <li>Ensure all participants have Claude Team account access</li>
-          <li>Run live session: Claude Code basics (15 min) &rarr; GitHub clone/commit/push (20 min) &rarr; live build demo (30 min) &rarr; Q&amp;A + troubleshooting (25 min)</li>
-          <li>Record session and pin in #ai-hackathon</li>
-          <li>Share a &ldquo;warm-up challenge&rdquo; &mdash; a small solo task to try before the event</li>
-          <li>Available in channel for setup troubleshooting rest of the week</li>
+          <li>Live presentation: Claude environments &amp; GTM plugins</li>
+          <li>Showcase #1 &mdash; internal project presentation</li>
         </ul>
       </div>
 
       <div class="phase">
         <div class="phase-header">
-          <div class="phase-title">3 &mdash; Prep &amp; Hype</div>
-          <div class="phase-date">Week 3 &middot; T&minus;1 week</div>
+          <div class="phase-title">3 &mdash; Skills</div>
+          <div class="phase-date">May 4&ndash;8 &middot; T&minus;6</div>
         </div>
-        <div class="phase-desc">Final logistics. Teams refine their idea. Build anticipation.</div>
+        <div class="phase-desc">Learn how Claude skills work and see how a colleague is using them in production.</div>
         <ul class="task-list">
-          <li>Post final team list and project ideas in channel</li>
-          <li>Send day-before reminder comms with schedule (see below)</li>
-          <li>Confirm prizes (PTO day, dev time for winners, swag)</li>
-          <li>Set up shared Zoom/Meet for kickoff, check-ins, and demos</li>
-          <li>Final setup check &mdash; ping any team that hasn&rsquo;t confirmed tools working</li>
+          <li>Content drop: Claude skills (videos + guides)</li>
+          <li>Showcase #2 &mdash; internal project presentation</li>
         </ul>
       </div>
 
       <div class="phase">
         <div class="phase-header">
-          <div class="phase-title">4 &mdash; &#x1F7E2; Build Day</div>
-          <div class="phase-date">Week 4 &middot; The Day</div>
+          <div class="phase-title">4 &mdash; Cloudflare Infrastructure</div>
+          <div class="phase-date">May 11&ndash;15 &middot; T&minus;5</div>
         </div>
-        <div class="phase-desc">One afternoon-to-evening session. Build, demo, celebrate.</div>
+        <div class="phase-desc">How GTM&rsquo;s Cloudflare setup enables secure access and team sharing.</div>
         <ul class="task-list">
-          <li>MC the day &mdash; opening kickoff, mid-session check-in, demo session</li>
-          <li>Roving tech support &mdash; jump between teams to unblock issues</li>
-          <li>Join for demos + announce winners</li>
-          <li>Coordinate internal comms recap after the event</li>
+          <li>Presentation: Cloudflare access &amp; infrastructure &mdash; what we provide, how we secure it, how we share it</li>
+          <li>Showcase #3 &mdash; internal project presentation</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">5 &mdash; MCP &amp; Connectors Deep Dive</div>
+          <div class="phase-date">May 18&ndash;22 &middot; T&minus;4</div>
+        </div>
+        <div class="phase-desc">Going deeper on connectors &mdash; how MCP works, which connectors we use at GTM, how to wire Claude into the tools you use every day.</div>
+        <ul class="task-list">
+          <li>Content drop: MCP &amp; connectors &mdash; the GTM stack</li>
+          <li>Showcase #4 &mdash; internal project presentation</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">6 &mdash; Deep Dive</div>
+          <div class="phase-date">May 25&ndash;29 &middot; T&minus;3</div>
+        </div>
+        <div class="phase-desc">A longer-format technical session on a real production system built with Claude.</div>
+        <ul class="task-list">
+          <li>Deep dive workshop: Andrim presents his projects &mdash; approach, architecture, lessons learned</li>
+          <li>Team sign-ups open</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-title">7 &mdash; Final Prep</div>
+          <div class="phase-date">Jun 1&ndash;5 &middot; T&minus;2</div>
+        </div>
+        <div class="phase-desc">Last week before the event &mdash; teams and projects locked in, setup verified.</div>
+        <ul class="task-list">
+          <li>Setup guide published: GitHub, Claude Desktop, Claude Team access</li>
+          <li>Warm-up challenge &mdash; a small solo task to try before the event</li>
+          <li>Final team list and project ideas announced</li>
+          <li>Build Day logistics shared: schedule, tools, channels, what to expect</li>
+        </ul>
+      </div>
+
+      <div class="phase" style="border-color: var(--accent-glow); background: linear-gradient(135deg, rgba(0,229,153,0.04) 0%, var(--surface) 100%);">
+        <div class="phase-header">
+          <div class="phase-title">8 &mdash; &#x1F7E2; Build Day</div>
+          <div class="phase-date" style="color: var(--accent);">Jun 8&ndash;12 &middot; The Week</div>
+        </div>
+        <div class="phase-desc">Onboarding earlier in the week, then build, demo, celebrate.</div>
+        <ul class="task-list">
+          <li>Live onboarding (early in the week): Claude Code (20 min) &rarr; GitHub workflow: clone, commit, push (20 min) &rarr; live build demo (30 min) &rarr; Q&amp;A (20 min)</li>
+          <li>Day-before reminder with full schedule</li>
+          <li>&#x1F7E2; <strong>Friday June 12 &mdash; Build Day</strong> (13:00&ndash;23:00 ICT / 08:00&ndash;18:00 CEST)</li>
         </ul>
       </div>
 
@@ -844,26 +882,24 @@
   </div>
 
   <!-- DAY-OF SCHEDULE -->
-  <div class="section fade-in">
+  <div class="section has-bg fade-in">
+    <div class="section-bg"><img src="images/launch-v2.webp" alt="" aria-hidden="true"></div>
     <div class="section-label">Build Day</div>
     <h2>Day-of schedule</h2>
-    <div class="section-illustration float-left">
-      <img src="images/build-launch.png" alt="Rocket launching from laptop" loading="lazy">
+    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 12px;">Anchored on Chiang Mai afternoon for maximum timezone overlap.</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;">&#x1F1F9;&#x1F1ED; ICT 13:00&ndash;23:00</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;">&#x1F1EA;&#x1F1FA; CEST 08:00&ndash;18:00</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;">&#x1F1EC;&#x1F1E7; BST 07:00&ndash;17:00</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;">&#x1F1F5;&#x1F1ED; PHT 14:00&ndash;00:00</div>
     </div>
-    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">Anchored on Chiang Mai afternoon for maximum timezone overlap.</p>
-    <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px;">&#x1F1F9;&#x1F1ED; ICT 14:00&ndash;22:00</div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px;">&#x1F1EA;&#x1F1FA; CEST 08:00&ndash;16:00</div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px;">&#x1F1EC;&#x1F1E7; BST 07:00&ndash;15:00</div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px;">&#x1F1F5;&#x1F1ED; PHT 15:00&ndash;23:00</div>
-    </div>
-    <div class="schedule-grid" style="clear: both;">
+    <div class="schedule-grid">
       <div class="schedule-row">
-        <div class="schedule-time">14:00</div>
-        <div class="schedule-event"><strong>Kickoff call</strong><span class="detail">Rules, schedule, tips. CEO: why this matters. 20 min.</span></div>
+        <div class="schedule-time">13:00</div>
+        <div class="schedule-event"><strong>Kickoff call</strong><span class="detail">Rules, schedule, tips, and why this matters. 20 min.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">14:30</div>
+        <div class="schedule-time">13:30</div>
         <div class="schedule-event"><strong>Build starts</strong><span class="detail">Teams go heads-down. Tech + Innovation leads available in #ai-hackathon-help.</span></div>
       </div>
       <div class="schedule-row">
@@ -875,20 +911,20 @@
         <div class="schedule-event"><strong>Build continues</strong><span class="detail">Final push. Commit code to GitHub. Start prepping your demo.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">20:30</div>
+        <div class="schedule-time">21:30</div>
         <div class="schedule-event"><strong>Code freeze</strong><span class="detail">Push final commits. Record a backup video of your demo in case of tech issues.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">21:00</div>
+        <div class="schedule-time">22:00</div>
         <div class="schedule-event"><strong>Demo session</strong><span class="detail">5 min per team: show it working, explain the problem, take questions.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">21:45</div>
+        <div class="schedule-time">22:45</div>
         <div class="schedule-event"><strong>Voting &amp; winners</strong><span class="detail">Peer vote + judge panel. Prizes announced.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">22:00</div>
-        <div class="schedule-event"><strong>Wrap-up</strong><span class="detail">Celebrate. Top projects get production commitment within 30 days.</span></div>
+        <div class="schedule-time">23:00</div>
+        <div class="schedule-event"><strong>Wrap-up</strong><span class="detail">Celebrate. Every team has infra to ship &mdash; deploy what you built.</span></div>
       </div>
     </div>
   </div>
@@ -899,201 +935,9 @@
     <h2>Every participant needs</h2>
     <ul class="prereq-list">
       <li><span class="check">&#9744;</span> GitHub account (free) &mdash; for committing and sharing code</li>
-      <li><span class="check">&#9744;</span> Node.js installed (LTS version)</li>
-      <li><span class="check">&#9744;</span> Claude Code installed (<code style="color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:13px;">npm install -g @anthropic-ai/claude-code</code>)</li>
-      <li><span class="check">&#9744;</span> Basic terminal comfort (cd, ls, mkdir) &mdash; covered in onboarding</li>
+      <li><span class="check">&#9744;</span> Claude Desktop installed (<em>not</em> the command line) &mdash; download from <code style="color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:13px;">claude.ai/download</code></li>
       <li><span class="check">&#9744;</span> Claude Team account access (provided by your org admin)</li>
-      <li><span class="check">&#9744;</span> Watched the onboarding recording (if you missed the live session)</li>
     </ul>
-  </div>
-
-  <!-- COMMUNICATIONS -->
-  <div class="section fade-in">
-    <div class="section-label">Communications</div>
-    <h2>Ready-to-send messages</h2>
-    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Click each to expand. Copy and adapt.</p>
-
-    <div class="comm-block">
-      <div class="comm-header" onclick="toggle(this)">
-        <h3>
-          <span class="toggle-arrow">&#x25B8;</span>
-          Announcement &mdash; CEO kick-off
-          <span class="comm-channel">#general</span>
-        </h3>
-        <span class="comm-timing">Week 1</span>
-      </div>
-      <div class="comm-body">
-        <pre>&#x1F7E2; Announcing GTM's First AI Build Day
-
-Team,
-
-We're running an internal AI hackathon and everyone is invited &mdash; technical or not.
-
-&#x1F4C5; Date: [DATE]
-&#x23F0; Full day (14:00&ndash;22:00 ICT / 08:00&ndash;16:00 CEST)
-&#x1F6E0;&#xFE0F; Tool: Claude Code
-&#x1F465; Teams of 2&ndash;3 people
-
-The idea is simple: form a small team, pick a real problem from your daily work, and use Claude Code to build a tool that solves it. In one day.
-
-You don't need to be a developer. You need to be curious and willing to try. We'll run an onboarding session beforehand to get everyone comfortable with the tools.
-
-Why are we doing this? Because AI isn't just for the tech team. Every department has repetitive tasks, manual processes, and ideas that never get built. This is your chance to build them.
-
-&#x1F3C6; The top projects will get dedicated dev time to go to production.
-
-More details coming soon in #ai-hackathon. Start thinking about what annoys you most in your workflow &mdash; that's your project idea.
-
-&mdash; CEO</pre>
-      </div>
-    </div>
-
-    <div class="comm-block">
-      <div class="comm-header" onclick="toggle(this)">
-        <h3>
-          <span class="toggle-arrow">&#x25B8;</span>
-          Team sign-up prompt
-          <span class="comm-channel">#ai-hackathon</span>
-        </h3>
-        <span class="comm-timing">Week 2</span>
-      </div>
-      <div class="comm-body">
-        <pre>&#x1F44B; Team sign-ups are open!
-
-Form your team (2&ndash;3 people) and fill out this form: [LINK]
-
-What we need:
-&bull; Team name (have fun with it)
-&bull; Members (name + department)
-&bull; Problem idea &mdash; one sentence on what you want to build
-
-Tips:
-&rarr; Mix it up. Best teams have someone who knows the problem + someone who can drive Claude Code.
-&rarr; Don't overthink the idea. "I waste 2 hours a week doing X manually" = perfect project.
-&rarr; Solo? Post here and we'll match you.
-
-Need inspiration? Here are some example ideas:
-&bull; A script that checks all our YouTube thumbnails against best practices
-&bull; A tool that generates weekly SEO status reports from a CSV export
-&bull; A Slack-ready summary bot for long meeting transcripts
-&bull; A bulk content quality scorer for our affiliate pages
-&bull; An internal FAQ chatbot trained on our company docs
-
-Deadline to sign up: [DATE]</pre>
-      </div>
-    </div>
-
-    <div class="comm-block">
-      <div class="comm-header" onclick="toggle(this)">
-        <h3>
-          <span class="toggle-arrow">&#x25B8;</span>
-          Onboarding session invite
-          <span class="comm-channel">#ai-hackathon</span>
-        </h3>
-        <span class="comm-timing">Week 2</span>
-      </div>
-      <div class="comm-body">
-        <pre>&#x1F393; AI Build Day &mdash; Onboarding Session
-
-This is the session that'll make your hackathon 10x better. Don't skip it.
-
-&#x1F4C5; [DATE] at [TIME] ICT
-&#x1F4CD; [ZOOM/MEET LINK]
-&#x23F0; 90 minutes
-
-What we'll cover:
-1. Claude Code from zero &mdash; what it is, how to talk to it (15 min)
-2. GitHub essentials &mdash; clone, commit, push. That's all you need. (20 min)
-3. Live build &mdash; I'll build a working tool from scratch while you watch (30 min)
-4. Q&amp;A + fix your setup (25 min)
-
-&#x26A0;&#xFE0F; Before the session, please:
-&#x2705; Create a GitHub account (github.com)
-&#x2705; Install Node.js (nodejs.org &mdash; LTS version)
-&#x2705; Install Claude Code: npm install -g @anthropic-ai/claude-code
-&#x2705; Open your terminal and type `claude` &mdash; if you see a prompt, you're good
-
-Can't make it live? We'll record it and pin the video here.
-
-This is genuinely the most important 90 minutes for non-technical folks. You'll go from "I've never used a terminal" to "I can build things." I've seen it happen.</pre>
-      </div>
-    </div>
-
-    <div class="comm-block">
-      <div class="comm-header" onclick="toggle(this)">
-        <h3>
-          <span class="toggle-arrow">&#x25B8;</span>
-          Day-before reminder
-          <span class="comm-channel">#ai-hackathon + #general</span>
-        </h3>
-        <span class="comm-timing">Week 3</span>
-      </div>
-      <div class="comm-body">
-        <pre>&#x1F7E2; AI Build Day is TOMORROW
-
-Quick checklist:
-&#9744; Claude Code installed and working
-&#9744; GitHub account ready
-&#9744; Claude Team account logged in
-&#9744; You know your team and your project idea
-
-Schedule (all times ICT / CEST):
-14:00 / 08:00 &mdash; Kickoff call
-14:30 / 08:30 &mdash; Build starts
-17:00 / 11:00 &mdash; Mid-session check-in (optional)
-20:30 / 14:30 &mdash; Code freeze
-21:00 / 15:00 &mdash; Demos (5 min per team)
-21:45 / 15:45 &mdash; Voting &amp; prizes &#x1F3C6;
-
-Pro tips for tomorrow:
-&rarr; Start with "claude, help me build [simple description of your tool]"
-&rarr; Don't try to build everything. Build one thing that works.
-&rarr; Commit to GitHub often. Don't lose your work.
-&rarr; Ask for help early in #ai-hackathon-help
-
-See you at 14:00 ICT. Let's build something cool. &#x1F680;</pre>
-      </div>
-    </div>
-
-    <div class="comm-block">
-      <div class="comm-header" onclick="toggle(this)">
-        <h3>
-          <span class="toggle-arrow">&#x25B8;</span>
-          Post-event recap
-          <span class="comm-channel">#general</span>
-        </h3>
-        <span class="comm-timing">Day after</span>
-      </div>
-      <div class="comm-body">
-        <pre>&#x1F3C6; AI Build Day Recap
-
-What a day. Here's what [X] teams across [X] departments built in one day:
-
-&#x1F947; [Team Name] &mdash; [Project description]
-&#x1F948; [Team Name] &mdash; [Project description]
-&#x1F949; [Team Name] &mdash; [Project description]
-
-Other standout projects:
-&bull; [Team] built [tool] &mdash; [one-line description]
-&bull; [Team] built [tool] &mdash; [one-line description]
-
-The numbers:
-&bull; [X] teams participated
-&bull; [X] working tools built
-&bull; [X] departments represented
-&bull; [X] people used Claude Code for the first time
-
-What happens next:
-&rarr; Top 3 projects get dedicated dev time to ship to production in 30 days
-&rarr; All project repos are in [GitHub org link] &mdash; explore, fork, improve
-&rarr; Demo recordings: [link]
-
-Huge thanks to everyone who participated, and especially to those who stepped outside their comfort zone. This is how we build an AI-native company &mdash; one useful tool at a time.
-
-&mdash; The AI Build Day team</pre>
-      </div>
-    </div>
-
   </div>
 
   <div class="footer">
