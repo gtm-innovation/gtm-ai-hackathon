@@ -22,6 +22,8 @@
     --orange-dim: #f59e0b18;
     --pink: #f472b6;
     --red: #ef4444;
+    --radius-panel: 8px;
+    --radius-control: 4px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -206,7 +208,7 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: var(--radius-panel);
     pointer-events: none;
     z-index: 0;
   }
@@ -222,7 +224,7 @@
 
   .section.has-bg {
     position: relative;
-    border-radius: 12px;
+    border-radius: var(--radius-panel);
     padding: 32px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -265,7 +267,7 @@
   .phase {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-panel);
     padding: 28px;
     margin-bottom: 16px;
     position: relative;
@@ -274,6 +276,42 @@
 
   .phase:hover {
     border-color: var(--accent-glow);
+  }
+
+  .phase.current {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 32px -8px var(--accent-dim);
+  }
+
+  .phase-now {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  .phase-now::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--bg);
+    animation: pulse-now 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse-now {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.85); }
   }
 
   .phase-header {
@@ -296,7 +334,7 @@
     color: var(--accent);
     background: var(--accent-dim);
     padding: 4px 10px;
-    border-radius: 4px;
+    border-radius: var(--radius-control);
     white-space: nowrap;
   }
 
@@ -331,7 +369,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     padding: 2px 7px;
-    border-radius: 3px;
+    border-radius: var(--radius-control);
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -345,7 +383,7 @@
   .comm-block {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-panel);
     overflow: hidden;
     margin-bottom: 16px;
   }
@@ -379,7 +417,7 @@
     color: var(--text-muted);
     background: var(--bg);
     padding: 3px 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-control);
   }
 
   .comm-timing {
@@ -421,7 +459,7 @@
     gap: 2px;
     background: rgba(42, 42, 58, 0.3);
     border: 1px solid rgba(42, 42, 58, 0.5);
-    border-radius: 12px;
+    border-radius: var(--radius-panel);
     overflow: hidden;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -458,6 +496,29 @@
     font-size: 13px;
   }
 
+  .tz-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+
+  .tz-badge:hover {
+    color: var(--text);
+    border-color: var(--accent-glow);
+  }
+
+  .tz-badge.active {
+    color: var(--accent);
+    border-color: var(--accent-glow);
+    background: var(--accent-dim);
+  }
+
   /* Format section */
   .format-grid {
     display: grid;
@@ -468,7 +529,7 @@
   .format-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-panel);
     padding: 24px;
     transition: border-color 0.2s, transform 0.2s;
   }
@@ -501,7 +562,7 @@
     list-style: none;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-panel);
     overflow: hidden;
   }
 
@@ -521,7 +582,7 @@
   .check {
     width: 20px; height: 20px;
     border: 2px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-control);
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -534,7 +595,7 @@
   .scoring-grid {
     background: rgba(18, 18, 26, 0.6);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-panel);
     overflow: hidden;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -584,7 +645,7 @@
   .prize-card {
     background: rgba(18, 18, 26, 0.55);
     border: 1px solid rgba(42, 42, 58, 0.6);
-    border-radius: 12px;
+    border-radius: var(--radius-panel);
     padding: 20px;
     text-align: center;
     transition: transform 0.2s;
@@ -691,8 +752,8 @@
         <p>Mixed technical + non-technical. Everyone contributes. Non-tech members own the problem &amp; the pitch.</p>
       </div>
       <div class="format-card">
-        <h3><span class="icon">&#x1F6E0;&#xFE0F;</span> One tool: Claude Code</h3>
-        <p>Terminal + Claude. No infra, no frameworks, no setup. Just describe what you want to build and iterate.</p>
+        <h3><span class="icon">&#x1F6E0;&#xFE0F;</span> One tool: Claude</h3>
+        <p>Claude Desktop, Claude Code, whatever fits. No infra, no frameworks, no setup &mdash; just describe what you want to build and iterate.</p>
       </div>
       <div class="format-card">
         <h3><span class="icon">&#x1F3AF;</span> Real GTM problems</h3>
@@ -745,8 +806,7 @@
   <div class="section has-bg fade-in">
     <div class="section-bg"><img src="images/prizes-v2.webp" alt="" aria-hidden="true"></div>
     <div class="section-label">Prizes</div>
-    <h2>Incentives</h2>
-    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Cash prizes per team &middot; funded via training/formation budget</p>
+    <h2>Cash prizes per team</h2>
     <div class="prize-grid">
       <div class="prize-card" style="border-color: var(--accent-glow); background: linear-gradient(180deg, var(--accent-dim) 0%, rgba(18,18,26,0.55) 100%);">
         <div class="medal">&#x1F48E;</div>
@@ -779,7 +839,7 @@
     <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">Weekly content drops and internal showcases. Onboarding session in week 6 unlocks everything.</p>
     <div class="timeline">
 
-      <div class="phase">
+      <div class="phase" data-start="2026-04-20" data-end="2026-04-26">
         <div class="phase-header">
           <div class="phase-title">1 &mdash; Get Started with Claude</div>
           <div class="phase-date">Apr 20&ndash;24 &middot; T&minus;8</div>
@@ -791,19 +851,19 @@
         </ul>
       </div>
 
-      <div class="phase">
+      <div class="phase" data-start="2026-04-27" data-end="2026-05-03">
         <div class="phase-header">
           <div class="phase-title">2 &mdash; Claude Environments &amp; GTM Plugins</div>
           <div class="phase-date">Apr 27&ndash;May 1 &middot; T&minus;7</div>
         </div>
-        <div class="phase-desc">Presentation on the GTM Claude environment &mdash; what&rsquo;s available, what plugins we&rsquo;ve built, how to use them.</div>
+        <div class="phase-desc">Content drop on the GTM Claude environment &mdash; what&rsquo;s available, what plugins we&rsquo;ve built, how to use them.</div>
         <ul class="task-list">
-          <li>Live presentation: Claude environments &amp; GTM plugins</li>
-          <li>Showcase #1 &mdash; internal project presentation</li>
+          <li>Content drop: Claude environments &amp; GTM plugins</li>
+          <li>Showcase #1 &mdash; Claude Cowork to boost your workflows &middot; presented by R&eacute;my</li>
         </ul>
       </div>
 
-      <div class="phase">
+      <div class="phase" data-start="2026-05-04" data-end="2026-05-10">
         <div class="phase-header">
           <div class="phase-title">3 &mdash; Skills</div>
           <div class="phase-date">May 4&ndash;8 &middot; T&minus;6</div>
@@ -811,69 +871,67 @@
         <div class="phase-desc">Learn how Claude skills work and see how a colleague is using them in production.</div>
         <ul class="task-list">
           <li>Content drop: Claude skills (videos + guides)</li>
-          <li>Showcase #2 &mdash; internal project presentation</li>
+          <li>Showcase #2 &mdash; Claude Code for building dynamic online tools</li>
         </ul>
       </div>
 
-      <div class="phase">
+      <div class="phase" data-start="2026-05-11" data-end="2026-05-17">
         <div class="phase-header">
-          <div class="phase-title">4 &mdash; Cloudflare Infrastructure</div>
+          <div class="phase-title">4 &mdash; MCP &amp; Connectors</div>
           <div class="phase-date">May 11&ndash;15 &middot; T&minus;5</div>
-        </div>
-        <div class="phase-desc">How GTM&rsquo;s Cloudflare setup enables secure access and team sharing.</div>
-        <ul class="task-list">
-          <li>Presentation: Cloudflare access &amp; infrastructure &mdash; what we provide, how we secure it, how we share it</li>
-          <li>Showcase #3 &mdash; internal project presentation</li>
-        </ul>
-      </div>
-
-      <div class="phase">
-        <div class="phase-header">
-          <div class="phase-title">5 &mdash; MCP &amp; Connectors Deep Dive</div>
-          <div class="phase-date">May 18&ndash;22 &middot; T&minus;4</div>
         </div>
         <div class="phase-desc">Going deeper on connectors &mdash; how MCP works, which connectors we use at GTM, how to wire Claude into the tools you use every day.</div>
         <ul class="task-list">
           <li>Content drop: MCP &amp; connectors &mdash; the GTM stack</li>
+          <li>Showcase #3 &mdash; internal project presentation</li>
+        </ul>
+      </div>
+
+      <div class="phase" data-start="2026-05-18" data-end="2026-05-24">
+        <div class="phase-header">
+          <div class="phase-title">5 &mdash; Deployment Infra</div>
+          <div class="phase-date">May 18&ndash;22 &middot; T&minus;4</div>
+        </div>
+        <div class="phase-desc">How GTM&rsquo;s Cloudflare setup enables secure access and team sharing &mdash; the infra layer that lets every project ship.</div>
+        <ul class="task-list">
+          <li>Presentation: Cloudflare access &amp; infrastructure &mdash; what we provide, how we secure it, how we share it</li>
           <li>Showcase #4 &mdash; internal project presentation</li>
         </ul>
       </div>
 
-      <div class="phase">
+      <div class="phase" data-start="2026-05-25" data-end="2026-05-31">
         <div class="phase-header">
-          <div class="phase-title">6 &mdash; Deep Dive</div>
+          <div class="phase-title">6 &mdash; Showcase</div>
           <div class="phase-date">May 25&ndash;29 &middot; T&minus;3</div>
         </div>
-        <div class="phase-desc">A longer-format technical session on a real production system built with Claude.</div>
+        <div class="phase-desc">Internal project presentations and team sign-ups for Build Day.</div>
         <ul class="task-list">
-          <li>Deep dive workshop: Andrim presents his projects &mdash; approach, architecture, lessons learned</li>
+          <li>Showcase #5 &mdash; internal project presentation</li>
           <li>Team sign-ups open</li>
         </ul>
       </div>
 
-      <div class="phase">
+      <div class="phase" data-start="2026-06-01" data-end="2026-06-07">
         <div class="phase-header">
-          <div class="phase-title">7 &mdash; Final Prep</div>
+          <div class="phase-title">7 &mdash; Deep Dive</div>
           <div class="phase-date">Jun 1&ndash;5 &middot; T&minus;2</div>
         </div>
-        <div class="phase-desc">Last week before the event &mdash; teams and projects locked in, setup verified.</div>
+        <div class="phase-desc">A longer-format session on a real production system built with Claude.</div>
         <ul class="task-list">
-          <li>Setup guide published: GitHub, Claude Desktop, Claude Team access</li>
-          <li>Warm-up challenge &mdash; a small solo task to try before the event</li>
-          <li>Final team list and project ideas announced</li>
+          <li>Showcase #6 &mdash; Andrim presents his project &mdash; approach, architecture, lessons learned</li>
           <li>Build Day logistics shared: schedule, tools, channels, what to expect</li>
         </ul>
       </div>
 
-      <div class="phase" style="border-color: var(--accent-glow); background: linear-gradient(135deg, rgba(0,229,153,0.04) 0%, var(--surface) 100%);">
+      <div class="phase" data-start="2026-06-08" data-end="2026-06-14" style="border-color: var(--accent-glow); background: linear-gradient(135deg, rgba(0,229,153,0.04) 0%, var(--surface) 100%);">
         <div class="phase-header">
           <div class="phase-title">8 &mdash; &#x1F7E2; Build Day</div>
           <div class="phase-date" style="color: var(--accent);">Jun 8&ndash;12 &middot; The Week</div>
         </div>
         <div class="phase-desc">Onboarding earlier in the week, then build, demo, celebrate.</div>
         <ul class="task-list">
+          <li>Team list and project ideas announced</li>
           <li>Live onboarding (early in the week): Claude Code (20 min) &rarr; GitHub workflow: clone, commit, push (20 min) &rarr; live build demo (30 min) &rarr; Q&amp;A (20 min)</li>
-          <li>Day-before reminder with full schedule</li>
           <li>&#x1F7E2; <strong>Friday June 12 &mdash; Build Day</strong> (13:00&ndash;23:00 ICT / 08:00&ndash;18:00 CEST)</li>
         </ul>
       </div>
@@ -886,44 +944,43 @@
     <div class="section-bg"><img src="images/launch-v2.webp" alt="" aria-hidden="true"></div>
     <div class="section-label">Build Day</div>
     <h2>Day-of schedule</h2>
-    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 12px;">Anchored on Chiang Mai afternoon for maximum timezone overlap.</p>
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;">&#x1F1F9;&#x1F1ED; ICT 13:00&ndash;23:00</div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;">&#x1F1EA;&#x1F1FA; CEST 08:00&ndash;18:00</div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;">&#x1F1EC;&#x1F1E7; BST 07:00&ndash;17:00</div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px;">&#x1F1F5;&#x1F1ED; PHT 14:00&ndash;00:00</div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; margin-top: 12px;">
+      <button type="button" class="tz-badge active" data-offset="0">&#x1F1F9;&#x1F1ED; ICT 13:00&ndash;23:00</button>
+      <button type="button" class="tz-badge" data-offset="-5">&#x1F1EA;&#x1F1FA; CEST 08:00&ndash;18:00</button>
+      <button type="button" class="tz-badge" data-offset="-6">&#x1F1EC;&#x1F1E7; BST 07:00&ndash;17:00</button>
+      <button type="button" class="tz-badge" data-offset="1">&#x1F1F5;&#x1F1ED; PHT 14:00&ndash;00:00</button>
     </div>
     <div class="schedule-grid">
       <div class="schedule-row">
-        <div class="schedule-time">13:00</div>
+        <div class="schedule-time" data-base="13:00">13:00</div>
         <div class="schedule-event"><strong>Kickoff call</strong><span class="detail">Rules, schedule, tips, and why this matters. 20 min.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">13:30</div>
+        <div class="schedule-time" data-base="13:30">13:30</div>
         <div class="schedule-event"><strong>Build starts</strong><span class="detail">Teams go heads-down. Tech + Innovation leads available in #ai-hackathon-help.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">17:00</div>
+        <div class="schedule-time" data-base="17:00">17:00</div>
         <div class="schedule-event"><strong>Mid-session check-in</strong><span class="detail">Optional 10-min standup. Each team: what are you building, what&rsquo;s blocking you?</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">17:15</div>
+        <div class="schedule-time" data-base="17:15">17:15</div>
         <div class="schedule-event"><strong>Build continues</strong><span class="detail">Final push. Commit code to GitHub. Start prepping your demo.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">21:30</div>
+        <div class="schedule-time" data-base="21:30">21:30</div>
         <div class="schedule-event"><strong>Code freeze</strong><span class="detail">Push final commits. Record a backup video of your demo in case of tech issues.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">22:00</div>
+        <div class="schedule-time" data-base="22:00">22:00</div>
         <div class="schedule-event"><strong>Demo session</strong><span class="detail">5 min per team: show it working, explain the problem, take questions.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">22:45</div>
+        <div class="schedule-time" data-base="22:45">22:45</div>
         <div class="schedule-event"><strong>Voting &amp; winners</strong><span class="detail">Peer vote + judge panel. Prizes announced.</span></div>
       </div>
       <div class="schedule-row">
-        <div class="schedule-time">23:00</div>
+        <div class="schedule-time" data-base="23:00">23:00</div>
         <div class="schedule-event"><strong>Wrap-up</strong><span class="detail">Celebrate. Every team has infra to ship &mdash; deploy what you built.</span></div>
       </div>
     </div>
@@ -965,6 +1022,45 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Highlight the current week in the timeline based on browser local date
+(function highlightCurrentPhase() {
+  const parseLocal = s => {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  };
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  document.querySelectorAll('.phase[data-start]').forEach(phase => {
+    const start = parseLocal(phase.dataset.start);
+    const end = parseLocal(phase.dataset.end);
+    end.setHours(23, 59, 59, 999);
+    if (today >= start && today <= end) {
+      phase.classList.add('current');
+      const title = phase.querySelector('.phase-title');
+      if (title && !title.querySelector('.phase-now')) {
+        const pill = document.createElement('span');
+        pill.className = 'phase-now';
+        pill.textContent = 'Now';
+        title.appendChild(pill);
+      }
+    }
+  });
+})();
+
+// Timezone switcher for day-of schedule
+document.querySelectorAll('.tz-badge').forEach(badge => {
+  badge.addEventListener('click', () => {
+    const offset = parseInt(badge.dataset.offset, 10);
+    document.querySelectorAll('.tz-badge').forEach(b => b.classList.remove('active'));
+    badge.classList.add('active');
+    document.querySelectorAll('.schedule-time').forEach(el => {
+      const [h, m] = el.dataset.base.split(':').map(Number);
+      const newH = (h + offset + 24) % 24;
+      el.textContent = String(newH).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+    });
+  });
+});
 </script>
 </body>
 </html>
